@@ -19,16 +19,23 @@ const getAppBinaryPath = () => {
 }
 
 const getAppArgs = () => {
+  const baseArgs = [
+    '--no-sandbox',
+    '--disable-gpu',
+    '--disable-dev-shm-usage'
+  ]
+
   if (IS_LINUX) {
     return [
-      '--no-sandbox',
-      '--disable-gpu',
-      '--disable-dev-shm-usage',
+      ...baseArgs,
       '--ozone-platform=x11'
     ]
   }
   if (IS_WIN) {
-    return ['--disable-gpu']
+    return baseArgs
+  }
+  if (IS_MAC) {
+    return baseArgs
   }
 
   return []
