@@ -393,6 +393,8 @@ jobs:
             })
   linux-e2e-test-runner:
     name: Linux E2E Test Runner
+    env:
+      DEBUG: wdio-electron-service:*
     permissions:
       contents: read
     timeout-minutes: 30
@@ -425,6 +427,8 @@ jobs:
 
   win-e2e-test-runner:
     name: Win E2E Test Runner
+    env:
+      DEBUG: wdio-electron-service:*
     permissions:
       contents: read
     timeout-minutes: 30
@@ -457,6 +461,8 @@ jobs:
 
   mac-e2e-test-runner:
     name: Mac E2E Test Runner
+    env:
+      DEBUG: wdio-electron-service:*
     permissions:
       contents: read
     timeout-minutes: 30
