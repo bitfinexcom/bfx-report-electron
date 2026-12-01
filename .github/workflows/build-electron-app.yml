@@ -165,6 +165,8 @@ jobs:
         sudo chown -R $(id -u):$(id -g) ~/.cache/electron-builder
 
   mac-builder:
+    env:
+      ARCH: universal
     permissions:
       contents: write
     timeout-minutes: 150
