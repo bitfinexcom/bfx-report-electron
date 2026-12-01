@@ -168,7 +168,7 @@ jobs:
     permissions:
       contents: write
     timeout-minutes: 150
-    runs-on: macos-15-intel
+    runs-on: macos-26-intel
     outputs:
       mac_files: ${{ steps.mac-files.outputs.files }}
     steps:
@@ -466,7 +466,7 @@ jobs:
     permissions:
       contents: read
     timeout-minutes: 30
-    runs-on: macos-15
+    runs-on: macos-26
     needs: [mac-builder]
     steps:
     - name: Checkout
