@@ -15,9 +15,7 @@ const parseEnvValToBool = require(
   './src/helpers/parse-env-val-to-bool'
 )
 const {
-  IS_MAC,
-  IS_WIN,
-  IS_LINUX
+  IS_MAC
 } = require('./src/helpers/platform-identifiers')
 
 const electronEnvVars = {
@@ -90,19 +88,12 @@ const macSpecificTargets = IS_MAC
 
 /* eslint-disable no-template-curly-in-string */
 
-const excludePrebuildsByOS = [
-  ...(IS_MAC ? ['!**/better-sqlite3/prebuilds/{linux,win32}*'] : []),
-  ...(IS_WIN ? ['!**/better-sqlite3/prebuilds/{darwin,linux}*'] : []),
-  ...(IS_LINUX ? ['!**/better-sqlite3/prebuilds/{darwin,win32}*'] : [])
-]
-
 const nodeModulesFilter = [
   '**/*',
   '!**/*/{CHANGELOG.md,CHANGELOG,README.md,README,readme.md,readme}',
   '!**/*/{test,__tests__,tests,powered-test,example,examples}',
   '!**/*.d.ts',
-  '!**/.bin',
-  ...excludePrebuildsByOS
+  '!**/.bin'
 ]
 
 const getNodeModulesSubSources = (mainSource) => {
@@ -149,7 +140,7 @@ module.exports = {
     enableCookieEncryption: true,
     enableNodeOptionsEnvironmentVariable: false,
     enableNodeCliInspectArguments: false,
-    enableEmbeddedAsarIntegrityValidation: true,
+    enableEmbeddedAsarIntegrityValidation: false,
     onlyLoadAppFromAsar: true,
     loadBrowserProcessSpecificV8Snapshot: false,
     grantFileProtocolExtraPrivileges: false
