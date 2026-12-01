@@ -129,6 +129,7 @@ if [ $buildWin == 1 ]; then
   targetPlatform="win"
 fi
 if [ $buildMac == 1 ]; then
+  export ARCH="universal"
   targetPlatform="mac"
 fi
 
