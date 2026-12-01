@@ -194,6 +194,7 @@ module.exports = {
   mac: {
     type: 'distribution',
     hardenedRuntime: true,
+    x64ArchFiles: '**/better-sqlite3/prebuilds/darwin-*.node',
     gatekeeperAssess: false,
     entitlements: 'build/entitlements.mac.plist',
     entitlementsInherit: 'build/entitlements.mac.plist',
