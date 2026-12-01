@@ -11,7 +11,7 @@ const getAppBinaryPath = () => {
     return path.resolve('./dist/win-unpacked/Bitfinex Report.exe')
   }
   if (IS_MAC) {
-    return path.resolve('./dist/mac/Bitfinex Report.app/Contents/MacOS/Bitfinex Report')
+    return path.resolve('./dist/mac-universal/Bitfinex Report.app/Contents/MacOS/Bitfinex Report')
   }
   if (IS_LINUX) {
     return path.resolve('./dist/linux-unpacked/app')

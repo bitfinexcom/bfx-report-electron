@@ -249,7 +249,7 @@ jobs:
             ./scripts/build-release.sh -mp
           fi
     - name: Zip Mac Unpacked build
-      run: zip -r dist/mac.zip dist/mac
+      run: zip -r dist/mac.zip dist/mac-universal
     - name: Upload Mac Unpacked build
       uses: actions/upload-artifact@v7.0.0
       with:
