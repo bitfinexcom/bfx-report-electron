@@ -59,18 +59,18 @@
     },
     "@wdio/electron-service": {
       "basic-ftp": "6.2.6",
-      "glob": "14.0.4"
+      "glob": "15.0.0"
     },
     "app-builder-lib": {
       "minimatch": "11.0.5"
     },
     "archiver": {
-      "glob": "14.0.4",
+      "glob": "15.0.0",
       "minimatch": "11.0.5"
     },
     "extract-zip": "npm:@electron-internal/extract-zip@1.0.9",
     "mocha": {
-      "glob": "14.0.4",
+      "glob": "15.0.0",
       "minimatch": "11.0.5"
     }
   },
