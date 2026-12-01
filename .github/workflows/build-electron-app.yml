@@ -468,7 +468,7 @@ jobs:
     permissions:
       contents: read
     timeout-minutes: 30
-    runs-on: macos-26
+    runs-on: macos-26-intel
     needs: [mac-builder]
     steps:
     - name: Checkout
