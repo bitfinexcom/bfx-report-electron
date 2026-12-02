@@ -55,19 +55,22 @@
   },
   "overrides": {
     "@electron/universal": {
-      "minimatch": "11.0.5"
+      "minimatch": "11.0.10"
     },
+    "@wdio/electron-service": {
+     "glob": "15.0.0"
+   },
     "app-builder-lib": {
-      "minimatch": "11.0.5"
+      "minimatch": "11.0.10"
     },
     "archiver": {
       "glob": "15.0.0",
-      "minimatch": "11.0.5"
+      "minimatch": "11.0.10"
     },
     "extract-zip": "npm:@electron-internal/extract-zip@1.0.9",
     "mocha": {
       "glob": "15.0.0",
-      "minimatch": "11.0.5"
+      "minimatch": "11.0.10"
     }
   },
   "scripts": {
