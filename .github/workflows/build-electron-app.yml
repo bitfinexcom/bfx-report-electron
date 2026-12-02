@@ -165,8 +165,6 @@ jobs:
         sudo chown -R $(id -u):$(id -g) ~/.cache/electron-builder
 
   mac-builder:
-    env:
-      ARCH: universal
     permissions:
       contents: write
     timeout-minutes: 150
@@ -249,7 +247,7 @@ jobs:
             ./scripts/build-release.sh -mp
           fi
     - name: Zip Mac Unpacked build
-      run: zip -r dist/mac.zip dist/mac-universal
+      run: zip -r dist/mac.zip dist/mac
     - name: Upload Mac Unpacked build
       uses: actions/upload-artifact@v7.0.0
       with:
