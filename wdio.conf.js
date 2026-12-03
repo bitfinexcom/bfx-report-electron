@@ -18,12 +18,35 @@ const getAppBinaryPath = () => {
   }
 }
 
+const getAppArgs = () => {
+  const baseArgs = [
+    '--no-sandbox',
+    '--disable-gpu',
+    '--disable-dev-shm-usage'
+  ]
+
+  if (IS_LINUX) {
+    return [
+      ...baseArgs,
+      '--ozone-platform=x11'
+    ]
+  }
+  if (IS_WIN) {
+    return baseArgs
+  }
+  if (IS_MAC) {
+    return baseArgs
+  }
+
+  return []
+}
+
 exports.config = {
   // Use Xvfb when needed
   // https://webdriver.io/docs/headless-and-xvfb/
-  autoXvfb: true,
-  // Auto-install Xvfb packages
-  xvfbAutoInstall: true,
+  displayServerEnabled: true,
+  displayServerAutoInstall: false,
+  displayServer: 'xvfb',
   //
   // ====================
   // Runner Configuration
@@ -81,20 +104,8 @@ exports.config = {
     // see https://webdriver.io/docs/wdio-electron-service/#configuration
     'wdio:electronServiceOptions': {
       appBinaryPath: getAppBinaryPath(),
-
       // custom application args
-      appArgs: [
-        '--no-sandbox',
-        '--disable-gpu',
-        '--disable-dev-shm-usage',
-        '--remote-debugging-port=9222',
-        '--headless=new',
-        '--disable-features=VizDisplayCompositor',
-        ...(IS_LINUX ? ['--ozone-platform=x11'] : [])
-      ]
-    },
-    'wdio:chromedriverOptions': {
-      binary: path.resolve('./node_modules/electron-chromedriver/bin/chromedriver')
+      appArgs: getAppArgs()
     }
   }],
 
