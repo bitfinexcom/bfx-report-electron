@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-16
+
+### Added
+
+- Showed a native os notification in the electron app when report file generation has finished and the app is not on top. PRs: [bfx-reports-framework#538](https://github.com/bitfinexcom/bfx-reports-framework/pull/538), [bfx-report-electron#659](https://github.com/bitfinexcom/bfx-report-electron/pull/659)
+- Added test coverage for the `Affiliates Earnings` section logic. PR: [bfx-report-ui#1163](https://github.com/bitfinexcom/bfx-report-ui/pull/1163)
+- Added test coverage for the `Order Trades` section logic and a minor constant misspelling fix. PR: [bfx-report-ui#1160](https://github.com/bitfinexcom/bfx-report-ui/pull/1160)
+- Extended test coverage for the `Tax report` logic for consistency with the other suites. PR: [bfx-report-ui#1154](https://github.com/bitfinexcom/bfx-report-ui/pull/1154)
+- Implemented the ability to download both DEB and AppImage options for Linux users. Added test coverage for the app download flow-related logic. PR: [bfx-report-ui#1150](https://github.com/bitfinexcom/bfx-report-ui/pull/1150)
+- Added test coverage for the Candles section logic. PR: [bfx-report-ui#1148](https://github.com/bitfinexcom/bfx-report-ui/pull/1148)
+
+### Changed
+
+- Reworked the `Ledgers` report more concisely and optimally to reduce technical debt and redundant code as part of our global class-to-functional refactoring. PR: [bfx-report-ui#1161](https://github.com/bitfinexcom/bfx-report-ui/pull/1161)
+- Updated UI translations. PR: [bfx-report-ui#1155](https://github.com/bitfinexcom/bfx-report-ui/pull/1155)
+- Updated funding to lending keywords. PR: [bfx-report-ui#1153](https://github.com/bitfinexcom/bfx-report-ui/pull/1153)
+- Refactored Fees Report section to a functional component as part of our global class-to-functional refactoring, fixed losing selected params (dropping to default) on Symbol change and actualizes related tests. PR: [bfx-report-ui#1149](https://github.com/bitfinexcom/bfx-report-ui/pull/1149)
+
+### Fixed
+
+- Fixed the empty table on returning to a report with the symbol filter applied. Added test coverage for the useFetchLifecycle hook logic. PR: [bfx-report-ui#1152](https://github.com/bitfinexcom/bfx-report-ui/pull/1152)
+
+### Security
+
+- Updated and fixed dependency vulnerabilities and increased nodejs version support due to security reasons. PRs: [bfx-report-express#67](https://github.com/bitfinexcom/bfx-report-express/pull/67), [bfx-report#500](https://github.com/bitfinexcom/bfx-report/pull/500), [bfx-report#502](https://github.com/bitfinexcom/bfx-report/pull/502), [bfx-reports-framework#541](https://github.com/bitfinexcom/bfx-reports-framework/pull/541), [bfx-facs-db-better-sqlite#20](https://github.com/bitfinexcom/bfx-facs-db-better-sqlite/pull/20), [bfx-report-electron#661](https://github.com/bitfinexcom/bfx-report-electron/pull/661), [bfx-report-ui#1156](https://github.com/bitfinexcom/bfx-report-ui/pull/1156), [bfx-report-ui#1151](https://github.com/bitfinexcom/bfx-report-ui/pull/1151)
+
 ## [4.49.0] - 2026-11-04
 
 ### Added
