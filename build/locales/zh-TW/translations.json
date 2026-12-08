@@ -211,6 +211,10 @@
     "gitHubButtonText": "打開 GitHub"
   },
   "showErrorModalDialog": {
+    "title": "發生了一些問題",
+    "timestampJustNow": "剛剛",
+    "timestamp_one": "{{count}} 分鐘前",
+    "timestamp_other": "{{count}} 分鐘前",
     "enoentErrorMessage": "沒有這個檔案或目錄",
     "eaccesErrorMessage": "權限被拒絕",
     "invalidFilePathErrorMessage": "無效的檔案路徑",
