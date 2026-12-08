@@ -211,6 +211,10 @@
     "gitHubButtonText": "Открыть GitHub"
   },
   "showErrorModalDialog": {
+    "title": "Что-то пошло не так",
+    "timestampJustNow": "только что",
+    "timestamp_one": "{{count}} мин. назад",
+    "timestamp_other": "{{count}} мин. назад",
     "enoentErrorMessage": "Данный файл или каталог отсутствует",
     "eaccesErrorMessage": "Доступ запрещен",
     "invalidFilePathErrorMessage": "Неверный путь к файлу",
