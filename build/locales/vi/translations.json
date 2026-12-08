@@ -211,6 +211,10 @@
     "gitHubButtonText": "Mở GitHub"
   },
   "showErrorModalDialog": {
+    "title": "Đã xảy ra lỗi",
+    "timestampJustNow": "vừa xong",
+    "timestamp_one": "{{count}} phút trước",
+    "timestamp_other": "{{count}} phút trước",
     "enoentErrorMessage": "Không có tệp hoặc thư mục như vậy",
     "eaccesErrorMessage": "Quyền bị từ chối",
     "invalidFilePathErrorMessage": "Đường dẫn tệp không hợp lệ",
