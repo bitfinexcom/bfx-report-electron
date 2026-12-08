@@ -211,6 +211,10 @@
     "gitHubButtonText": "Abierta Github"
   },
   "showErrorModalDialog": {
+    "title": "Algo salió mal",
+    "timestampJustNow": "justo ahora",
+    "timestamp_one": "hace {{count}} min",
+    "timestamp_other": "hace {{count}} mins",
     "enoentErrorMessage": "El fichero o directorio no existe",
     "eaccesErrorMessage": "Permiso denegado",
     "invalidFilePathErrorMessage": "Ruta de archivo no válido",
