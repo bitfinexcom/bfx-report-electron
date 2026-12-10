@@ -52,6 +52,9 @@ const ModalIpcChannelHandlers = require(
 const ErrorModalIpcChannelHandlers = require(
   './main-renderer-ipc-bridge/error-modal-ipc-channel-handlers'
 )
+const MessageModalIpcChannelHandlers = require(
+  './main-renderer-ipc-bridge/message-modal-ipc-channel-handlers'
+)
 
 const showNativeTitleBar = parseEnvValToBool(
   process.env.SHOW_NATIVE_TITLE_BAR
@@ -525,6 +528,20 @@ const createErrorModalWindow = async (args, opts) => {
   )
 }
 
+const createMessageModalWindow = async (args, opts) => {
+  return await createModalWindow(
+    {
+      icon: 'info',
+      ...args
+    },
+    {
+      ...opts,
+      IpcChannelHandlers: MessageModalIpcChannelHandlers,
+      winName: WINDOW_NAMES.MESSAGE_MODAL_WINDOW
+    }
+  )
+}
+
 const createErrorWindow = async () => {
   const winProps = await _createChildWindow(
     {
@@ -551,5 +568,6 @@ module.exports = {
   createLoadingWindow,
   createStartupLoadingWindow,
   createModalWindow,
+  createMessageModalWindow,
   createErrorModalWindow
 }
