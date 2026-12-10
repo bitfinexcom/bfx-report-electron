@@ -21,6 +21,9 @@ const ModalIpcChannelHandlers = require(
 const ErrorModalIpcChannelHandlers = require(
   './error-modal-ipc-channel-handlers'
 )
+const MessageModalIpcChannelHandlers = require(
+  './message-modal-ipc-channel-handlers'
+)
 const ReportExportIpcChannelHandlers = require(
   './report-export-ipc-channel-handlers'
 )
@@ -33,5 +36,6 @@ module.exports = {
   AutoUpdateIpcChannelHandlers,
   ModalIpcChannelHandlers,
   ErrorModalIpcChannelHandlers,
+  MessageModalIpcChannelHandlers,
   ReportExportIpcChannelHandlers
 }
