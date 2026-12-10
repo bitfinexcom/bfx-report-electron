@@ -6,5 +6,6 @@ module.exports = {
   LOADING_WINDOW: 'loadingWindow',
   ERROR_WINDOW: 'errorWindow',
   MODAL_WINDOW: 'modalWindow',
-  ERROR_MODAL_WINDOW: 'errorModalWindow'
+  ERROR_MODAL_WINDOW: 'errorModalWindow',
+  MESSAGE_MODAL_WINDOW: 'messageModalWindow'
 }
