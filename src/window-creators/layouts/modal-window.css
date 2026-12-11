@@ -95,14 +95,14 @@ body::-webkit-scrollbar-thumb,
   font-size: 0.8em;
 }
 
-.error-modal-dialog {
+.modal-dialog {
   text-align: left;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.error-modal-dialog > *:not(:only-child) {
+.modal-dialog > *:not(:only-child) {
   display: grid;
   grid-template-columns: 15px 1fr auto;
   align-items: start;
@@ -110,22 +110,22 @@ body::-webkit-scrollbar-thumb,
   margin: 0;
 }
 
-.error-modal-dialog > *:not(:only-child)::before {
+.modal-dialog > *:not(:only-child)::before {
   content: "•";
   grid-column: 1;
   color: var(--btnBg, #82baf6);
   text-align: left;
 }
 
-.error-modal-dialog > *:not(:only-child) > .badge {
+.modal-dialog > *:not(:only-child) > .badge {
   grid-column: 3;
 }
 
-.error-modal-dialog:has(> :only-child) > * {
+.modal-dialog:has(> :only-child) > * {
   display: block;
 }
 
-.error-modal-dialog:has(> :only-child) > *::before {
+.modal-dialog:has(> :only-child) > *::before {
   display: none;
 }
 
