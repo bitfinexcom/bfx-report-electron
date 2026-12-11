@@ -226,8 +226,10 @@ module.exports = () => {
       try {
         await showErrorModalDialog(
           null,
-          i18next.t('changeSyncFrequency.title'),
-          err
+          {
+            title: i18next.t('changeSyncFrequency.title'),
+            err
+          }
         )
       } catch (err) {
         console.error(err)

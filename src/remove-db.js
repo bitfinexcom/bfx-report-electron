@@ -150,7 +150,7 @@ module.exports = ({
         const _win = isMainWinAvailable(wins[WINDOW_NAMES.LOADING_WINDOW])
           ? wins[WINDOW_NAMES.LOADING_WINDOW]
           : win
-        await showErrorModalDialog(_win, title, err)
+        await showErrorModalDialog(_win, { title, err })
       } catch (err) {
         console.error(err)
       }
