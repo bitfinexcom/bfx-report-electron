@@ -9,7 +9,9 @@ const {
   InvalidFilePathError,
   ReportsFolderChangingError
 } = require('./errors')
-const showErrorModalDialog = require('./show-error-modal-dialog')
+const {
+  showErrorModalDialog
+} = require('./window-creators/modal-dialogs')
 const pauseApp = require('./pause-app')
 const relaunch = require('./relaunch')
 const { getConfigsKeeperByName } = require('./configs-keeper')
@@ -89,8 +91,10 @@ module.exports = ({ pathToUserDocuments }) => {
       try {
         await showErrorModalDialog(
           win,
-          i18next.t('changeReportsFolder.modalDialog.title'),
-          err
+          {
+            title: i18next.t('changeReportsFolder.modalDialog.title'),
+            err
+          }
         )
       } catch (err) {
         console.error(err)

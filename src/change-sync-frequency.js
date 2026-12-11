@@ -8,7 +8,9 @@ const { createModalWindow } = require('./window-creators')
 const {
   SyncFrequencyChangingError
 } = require('./errors')
-const showErrorModalDialog = require('./show-error-modal-dialog')
+const {
+  showErrorModalDialog
+} = require('./window-creators/modal-dialogs')
 const pauseApp = require('./pause-app')
 const relaunch = require('./relaunch')
 const { getConfigsKeeperByName } = require('./configs-keeper')
@@ -224,8 +226,10 @@ module.exports = () => {
       try {
         await showErrorModalDialog(
           null,
-          i18next.t('changeSyncFrequency.title'),
-          err
+          {
+            title: i18next.t('changeSyncFrequency.title'),
+            err
+          }
         )
       } catch (err) {
         console.error(err)

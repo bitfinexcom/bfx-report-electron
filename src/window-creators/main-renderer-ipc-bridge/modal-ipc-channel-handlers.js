@@ -3,14 +3,15 @@
 const { screen } = require('electron')
 
 const IpcChannelHandlers = require('./ipc.channel.handlers')
+const GeneralIpcChannelHandlers = require('./general-ipc-channel-handlers')
 const { initClosedEventListener } = require('./helpers')
-
-const wins = require('../windows')
-const WINDOW_NAMES = require('../window.names')
 
 class ModalIpcChannelHandlers extends IpcChannelHandlers {
   static channelName = 'modal'
 
+  static lastWin = null
+  static lastToastId = null
+  static laseClosedEventPromise = null
   static isModalClosedEventListenerInited = false
   static modalClosedEventHandlerSet = new Set()
   static isModalReadyToBeShownControlObj = {
@@ -27,6 +28,10 @@ class ModalIpcChannelHandlers extends IpcChannelHandlers {
   }
 
   static async sendFireModalEvent (win, args) {
+    const needLastToBeRerendered = !win
+    const _win = needLastToBeRerendered ? this.lastWin : win
+    GeneralIpcChannelHandlers.sendNS(_win, { ns: this.channelName })
+
     if (!args?.preventSettingHeightToContent) {
       this.isModalReadyToBeShownControlObj
         .promise = new Promise((resolve) => {
@@ -35,6 +40,15 @@ class ModalIpcChannelHandlers extends IpcChannelHandlers {
             resolve()
           }
         })
+    }
+    if (needLastToBeRerendered) {
+      this.sendToRenderer(this.sendFireModalEvent, _win, {
+        ...args,
+        toastId: this.lastToastId,
+        needLastToBeRerendered
+      })
+
+      return await this.laseClosedEventPromise
     }
 
     const {
@@ -51,7 +65,11 @@ class ModalIpcChannelHandlers extends IpcChannelHandlers {
       }
     })
 
-    this.sendToRenderer(this.sendFireModalEvent, win, {
+    this.lastWin = _win
+    this.lastToastId = toastId
+    this.laseClosedEventPromise = closedEventPromise
+
+    this.sendToRenderer(this.sendFireModalEvent, _win, {
       ...args,
       toastId
     })
@@ -60,7 +78,7 @@ class ModalIpcChannelHandlers extends IpcChannelHandlers {
   }
 
   setWindowHeightHandler (event, args) {
-    const win = wins[WINDOW_NAMES.MODAL_WINDOW]
+    const win = this.constructor.lastWin
     const height = args?.height
 
     if (

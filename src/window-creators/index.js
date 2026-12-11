@@ -33,7 +33,8 @@ const {
     IS_DEV
   },
   isWaylandSession,
-  openExternalUrl
+  openExternalUrl,
+  isMainWinAvailable
 } = require('../helpers')
 const {
   shouldUrlBeOpened,
@@ -47,6 +48,12 @@ const ThemeIpcChannelHandlers = require(
 )
 const ModalIpcChannelHandlers = require(
   './main-renderer-ipc-bridge/modal-ipc-channel-handlers'
+)
+const ErrorModalIpcChannelHandlers = require(
+  './main-renderer-ipc-bridge/error-modal-ipc-channel-handlers'
+)
+const MessageModalIpcChannelHandlers = require(
+  './main-renderer-ipc-bridge/message-modal-ipc-channel-handlers'
 )
 
 const showNativeTitleBar = parseEnvValToBool(
@@ -420,14 +427,23 @@ const createStartupLoadingWindow = async () => {
 }
 
 const createModalWindow = async (args, opts) => {
+  const IpcChannelHandlers = opts?.IpcChannelHandlers?.prototype instanceof ModalIpcChannelHandlers
+    ? opts.IpcChannelHandlers
+    : ModalIpcChannelHandlers
+  const winName = opts?.winName ?? WINDOW_NAMES.MODAL_WINDOW
   const shouldDevToolsBeShown = opts?.shouldDevToolsBeShown
+  const _parentWin = (
+    winName !== WINDOW_NAMES.MODAL_WINDOW &&
+    isMainWinAvailable(wins[WINDOW_NAMES.MODAL_WINDOW])
+  )
+    ? wins[WINDOW_NAMES.MODAL_WINDOW]
+    : wins[WINDOW_NAMES.MAIN_WINDOW]
   const parentWin = (
     opts?.hasNoParentWin ||
-    !wins?.[WINDOW_NAMES.MAIN_WINDOW] ||
-    wins[WINDOW_NAMES.MAIN_WINDOW].isDestroyed()
+    !isMainWinAvailable(_parentWin)
   )
     ? null
-    : wins[WINDOW_NAMES.MAIN_WINDOW]
+    : _parentWin
 
   const point = screen.getCursorScreenPoint()
   const { workArea } = screen.getDisplayNearestPoint(point)
@@ -445,17 +461,24 @@ const createModalWindow = async (args, opts) => {
     {
       shouldDevToolsBeShown,
       layout: WIN_LAYOUT_REGISTER.MODAL_WINDOW,
-      winName: WINDOW_NAMES.MODAL_WINDOW,
+      winName,
       didFinishLoadHook: async (win) => {
         if (shouldWinBeClosedIfClickingOutside) {
           win.once('blur', () => {
-            ModalIpcChannelHandlers.sendCloseModalEvent(win)
+            if (
+              winName === WINDOW_NAMES.MODAL_WINDOW &&
+              isMainWinAvailable(wins[WINDOW_NAMES.ERROR_MODAL_WINDOW])
+            ) {
+              return
+            }
+
+            IpcChannelHandlers.sendCloseModalEvent(win)
           })
         }
 
-        closedEventPromise = ModalIpcChannelHandlers
+        closedEventPromise = IpcChannelHandlers
           .sendFireModalEvent(win, args)
-        await ModalIpcChannelHandlers
+        await IpcChannelHandlers
           .isModalReadyToBeShownControlObj.promise
       }
     },
@@ -491,6 +514,34 @@ const createModalWindow = async (args, opts) => {
   }
 }
 
+const createErrorModalWindow = async (args, opts) => {
+  return await createModalWindow(
+    {
+      icon: 'error',
+      ...args
+    },
+    {
+      ...opts,
+      IpcChannelHandlers: ErrorModalIpcChannelHandlers,
+      winName: WINDOW_NAMES.ERROR_MODAL_WINDOW
+    }
+  )
+}
+
+const createMessageModalWindow = async (args, opts) => {
+  return await createModalWindow(
+    {
+      icon: 'info',
+      ...args
+    },
+    {
+      ...opts,
+      IpcChannelHandlers: MessageModalIpcChannelHandlers,
+      winName: WINDOW_NAMES.MESSAGE_MODAL_WINDOW
+    }
+  )
+}
+
 const createErrorWindow = async () => {
   const winProps = await _createChildWindow(
     {
@@ -516,5 +567,7 @@ module.exports = {
   createErrorWindow,
   createLoadingWindow,
   createStartupLoadingWindow,
-  createModalWindow
+  createModalWindow,
+  createMessageModalWindow,
+  createErrorModalWindow
 }

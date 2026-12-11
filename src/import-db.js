@@ -8,7 +8,9 @@ const {
   DbImportingError
 } = require('./errors')
 const { unzip } = require('./archiver')
-const showErrorModalDialog = require('./show-error-modal-dialog')
+const {
+  showErrorModalDialog
+} = require('./window-creators/modal-dialogs')
 const pauseApp = require('./pause-app')
 const relaunch = require('./relaunch')
 const { isMainWinAvailable } = require('./helpers')
@@ -123,8 +125,10 @@ module.exports = ({
           : win
         await showErrorModalDialog(
           _win,
-          i18next.t('importDB.modalDialog.title'),
-          err
+          {
+            title: i18next.t('importDB.modalDialog.title'),
+            err
+          }
         )
       } catch (err) {
         console.error(err)
