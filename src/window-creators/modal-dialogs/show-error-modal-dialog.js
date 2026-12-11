@@ -21,6 +21,9 @@ const WINDOW_NAMES = require('../window.names')
 const ErrorModalIpcChannelHandlers = require(
   '../main-renderer-ipc-bridge/error-modal-ipc-channel-handlers'
 )
+const {
+  showWindow
+} = require('../../helpers/manage-window')
 const { isMainWinAvailable } = require('../../helpers')
 
 const messageManager = new MessageManager()
@@ -29,6 +32,7 @@ let controller = null
 let dialogPromise = null
 
 const _showErrorBox = async (win, title = '', message = '') => {
+  const type = 'error'
   const commonTitle = i18next.t('showErrorModalDialog.title')
   const { plainText, html } = messageManager
     .setMessage({ title, message })
@@ -36,11 +40,12 @@ const _showErrorBox = async (win, title = '', message = '') => {
 
   try {
     const args = {
+      type,
       title: commonTitle,
       text: html,
       showConfirmButton: true,
       confirmButtonText: i18next.t('common.confirmButtonText'),
-      textClassName: 'error-modal-dialog'
+      textClassName: 'modal-dialog'
     }
 
     if (isMainWinAvailable(wins[WINDOW_NAMES.ERROR_MODAL_WINDOW])) {
@@ -69,13 +74,13 @@ const _showErrorBox = async (win, title = '', message = '') => {
     // Back compatibility if no possible to create a browser window
     await _showNativeMessageDialog(
       win,
-      { commonTitle, plainText }
+      { type, commonTitle, plainText }
     )
   }
 }
 
 const _showNativeMessageDialog = async (win, args) => {
-  const { commonTitle, plainText } = args ?? {}
+  const { type, commonTitle, plainText } = args ?? {}
 
   if (controller) {
     controller.abort()
@@ -89,7 +94,7 @@ const _showNativeMessageDialog = async (win, args) => {
   controller = new AbortController()
 
   const currDialogPromise = createNativeMessageDialog(win, {
-    type: 'error',
+    type,
     buttons: [
       i18next.t('common.confirmButtonText')
     ],
@@ -111,8 +116,29 @@ const _showNativeMessageDialog = async (win, args) => {
   }
 }
 
-module.exports = async (win, title = 'Error', err) => {
-  if (err.code === 'ENOENT') {
+module.exports = async (win, opts) => {
+  const {
+    title = 'Error',
+    message,
+    err
+  } = opts ?? {}
+
+  if (
+    win &&
+    typeof win === 'object' &&
+    opts?.shouldParentWindowBeShown
+  ) {
+    await showWindow(win)
+  }
+  if (
+    message &&
+    typeof message === 'string'
+  ) {
+    await _showErrorBox(win, title, message)
+
+    return
+  }
+  if (err?.code === 'ENOENT') {
     const message = i18next.t('showErrorModalDialog.enoentErrorMessage')
     const content = (err.syscall && err.path)
       ? `${message}, ${err.syscall}: '${err.path}'`
@@ -122,7 +148,7 @@ module.exports = async (win, title = 'Error', err) => {
 
     return
   }
-  if (err.code === 'EACCES') {
+  if (err?.code === 'EACCES') {
     const message = i18next.t('showErrorModalDialog.eaccesErrorMessage')
     const content = (err.syscall && err.path)
       ? `${message}, ${err.syscall}: '${err.path}'`
@@ -178,7 +204,7 @@ module.exports = async (win, title = 'Error', err) => {
     return
   }
 
-  const message = i18next.t('showErrorModalDialog.unexpectedExceptionMessage')
+  const excMessage = i18next.t('showErrorModalDialog.unexpectedExceptionMessage')
 
-  await _showErrorBox(win, title, message)
+  await _showErrorBox(win, title, excMessage)
 }
