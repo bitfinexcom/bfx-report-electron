@@ -80,7 +80,10 @@ const arch = process.env.ARCH ?? 'x64'
 
 // DMG can be built only on MacOS
 const macSpecificTargets = IS_MAC
-  ? ['dmg', 'zip']
+  ? [
+      { target: 'dmg', arch: [arch] },
+      { target: 'zip', arch: [arch] }
+    ]
   : []
 
 /* eslint-disable no-template-curly-in-string */
@@ -182,6 +185,7 @@ module.exports = {
   mac: {
     type: 'distribution',
     hardenedRuntime: true,
+    x64ArchFiles: '**/better-sqlite3/prebuilds/darwin-*.node',
     gatekeeperAssess: false,
     entitlements: 'build/entitlements.mac.plist',
     entitlementsInherit: 'build/entitlements.mac.plist',
@@ -197,14 +201,14 @@ module.exports = {
       }
     ],
     category: 'public.app-category.finance',
-    minimumSystemVersion: '11',
+    minimumSystemVersion: '13',
     darkModeSupport: true,
     notarize: !!(
       IS_MAC &&
       isNotarize
     ),
     target: [
-      'dir',
+      { target: 'dir', arch: [arch] },
       ...macSpecificTargets
     ]
   },
@@ -236,6 +240,7 @@ module.exports = {
     '!bfx-reports-framework/*.sh',
     '!bfx-reports-framework/.mocharc.json',
     '!bfx-reports-framework/node_modules/phantomjs-prebuilt',
+    '!bfx-reports-framework/node_modules/puppeteer',
 
     '!**/.dockerignore',
     '!**/*Dockerfile*',
