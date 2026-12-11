@@ -225,6 +225,9 @@
     "syncFrequencyChangingErrorMessage": "The sync frequency has not been changed",
     "unexpectedExceptionMessage": "An unexpected exception occurred"
   },
+  "showMessageModalDialog": {
+    "title": "There are some messages"
+  },
   "exportDB": {
     "saveDialog": {
       "title": "Database export",
