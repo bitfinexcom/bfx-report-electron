@@ -125,8 +125,10 @@ module.exports = ({
           : win
         await showErrorModalDialog(
           _win,
-          i18next.t('importDB.modalDialog.title'),
-          err
+          {
+            title: i18next.t('importDB.modalDialog.title'),
+            err
+          }
         )
       } catch (err) {
         console.error(err)
