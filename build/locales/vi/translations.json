@@ -225,6 +225,9 @@
     "syncFrequencyChangingErrorMessage": "Tần suất đồng bộ không được thay đổi",
     "unexpectedExceptionMessage": "Đã xảy ra ngoại lệ ngoài ý muốn"
   },
+  "showMessageModalDialog": {
+    "title": "Có một số tin nhắn"
+  },
   "exportDB": {
     "saveDialog": {
       "title": "Xuất cơ sở dữ liệu",
