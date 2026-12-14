@@ -225,6 +225,9 @@
     "syncFrequencyChangingErrorMessage": "Частота синхронизации не была изменена",
     "unexpectedExceptionMessage": "Произошло неожиданное исключение"
   },
+  "showMessageModalDialog": {
+    "title": "Есть сообщения"
+  },
   "exportDB": {
     "saveDialog": {
       "title": "Экспорт базы данных",
