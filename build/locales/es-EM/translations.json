@@ -225,6 +225,9 @@
     "syncFrequencyChangingErrorMessage": "La frecuencia de sincronización no se ha cambiado",
     "unexpectedExceptionMessage": "Se produjo una excepción inesperada"
   },
+  "showMessageModalDialog": {
+    "title": "Hay algunos mensajes"
+  },
   "exportDB": {
     "saveDialog": {
       "title": "Exportación de la base de datos",
