@@ -225,6 +225,9 @@
     "syncFrequencyChangingErrorMessage": "同步頻率未被更改",
     "unexpectedExceptionMessage": "發生了意外的異常"
   },
+  "showMessageModalDialog": {
+    "title": "有一些訊息"
+  },
   "exportDB": {
     "saveDialog": {
       "title": "資料庫匯出",
