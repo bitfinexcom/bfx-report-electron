@@ -225,6 +225,9 @@
     "syncFrequencyChangingErrorMessage": "同步频率未更改",
     "unexpectedExceptionMessage": "发生了意外异常"
   },
+  "showMessageModalDialog": {
+    "title": "有一些消息"
+  },
   "exportDB": {
     "saveDialog": {
       "title": "数据库导出",
