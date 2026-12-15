@@ -23,7 +23,7 @@ let msgModalWinPromise = null
 let controller = null
 let dialogPromise = null
 
-const _showErrorBox = async (win, opts) => {
+const _showMessageBox = async (win, opts) => {
   const { title = '', message = '' } = opts ?? {}
   const type = 'info'
   const commonTitle = i18next.t('showMessageModalDialog.title')
@@ -41,7 +41,7 @@ const _showErrorBox = async (win, opts) => {
       textClassName: 'modal-dialog'
     }
 
-    if (isMainWinAvailable(wins[WINDOW_NAMES.ERROR_MODAL_WINDOW])) {
+    if (isMainWinAvailable(wins[WINDOW_NAMES.MESSAGE_MODAL_WINDOW])) {
       await MessageModalIpcChannelHandlers.sendFireModalEvent(null, args)
       await msgModalWinPromise
 
@@ -118,5 +118,5 @@ module.exports = async (win, opts) => {
     await showWindow(win)
   }
 
-  await _showErrorBox(win, opts)
+  await _showMessageBox(win, opts)
 }
