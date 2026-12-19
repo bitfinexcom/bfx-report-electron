@@ -211,6 +211,10 @@
     "gitHubButtonText": "Mở GitHub"
   },
   "showErrorModalDialog": {
+    "title": "Đã xảy ra lỗi",
+    "timestampJustNow": "vừa xong",
+    "timestamp_one": "{{count}} phút trước",
+    "timestamp_other": "{{count}} phút trước",
     "enoentErrorMessage": "Không có tệp hoặc thư mục như vậy",
     "eaccesErrorMessage": "Quyền bị từ chối",
     "invalidFilePathErrorMessage": "Đường dẫn tệp không hợp lệ",
@@ -220,6 +224,9 @@
     "reportsFolderChangingErrorMessage": "Thư mục báo cáo không được thay đổi",
     "syncFrequencyChangingErrorMessage": "Tần suất đồng bộ không được thay đổi",
     "unexpectedExceptionMessage": "Đã xảy ra ngoại lệ ngoài ý muốn"
+  },
+  "showMessageModalDialog": {
+    "title": "Có một số tin nhắn"
   },
   "exportDB": {
     "saveDialog": {

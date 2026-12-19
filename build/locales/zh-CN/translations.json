@@ -211,6 +211,10 @@
     "gitHubButtonText": "打开GitHub"
   },
   "showErrorModalDialog": {
+    "title": "出了点问题",
+    "timestampJustNow": "刚刚",
+    "timestamp_one": "{{count}} 分钟前",
+    "timestamp_other": "{{count}} 分钟前",
     "enoentErrorMessage": "没有此类文件或目录",
     "eaccesErrorMessage": "权限被拒绝",
     "invalidFilePathErrorMessage": "无效的文件路径",
@@ -220,6 +224,9 @@
     "reportsFolderChangingErrorMessage": "报告文件夹未更改",
     "syncFrequencyChangingErrorMessage": "同步频率未更改",
     "unexpectedExceptionMessage": "发生了意外异常"
+  },
+  "showMessageModalDialog": {
+    "title": "有一些消息"
   },
   "exportDB": {
     "saveDialog": {

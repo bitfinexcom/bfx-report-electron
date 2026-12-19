@@ -5,9 +5,11 @@ const i18next = require('i18next')
 
 const { AppInitializationError } = require('../errors')
 const relaunch = require('../relaunch')
-const showMessageModalDialog = require(
-  '../show-message-modal-dialog'
-)
+const {
+  showErrorModalDialog,
+  showMessageModalDialog,
+  createNativeMessageDialog
+} = require('../window-creators/modal-dialogs')
 const isMainWinAvailable = require(
   '../helpers/is-main-win-available'
 )
@@ -64,21 +66,24 @@ module.exports = async (ipc) => {
         state === PROCESS_MESSAGES.DB_HAS_NOT_BEEN_RESTORED
       ) {
         const hasNotDbBeenRestored = state === PROCESS_MESSAGES.DB_HAS_NOT_BEEN_RESTORED
-        const type = hasNotDbBeenRestored
-          ? 'error'
-          : 'info'
 
-        await resolveModalDialogInSequence(() => showMessageModalDialog(win, {
-          type,
-          title: i18next.t('restoreDB.messageModalDialog.title'),
-          message: hasNotDbBeenRestored
-            ? i18next.t('restoreDB.messageModalDialog.dbNotRestoredMessage')
-            : i18next.t('restoreDB.messageModalDialog.dbRestoredMessage'),
-          buttons: [i18next.t('common.confirmButtonText')],
-          defaultId: 0,
-          cancelId: 0,
-          shouldParentWindowBeShown: true
-        }))
+        await resolveModalDialogInSequence(async () => {
+          const opts = {
+            title: i18next.t('restoreDB.messageModalDialog.title'),
+            message: hasNotDbBeenRestored
+              ? i18next.t('restoreDB.messageModalDialog.dbNotRestoredMessage')
+              : i18next.t('restoreDB.messageModalDialog.dbRestoredMessage'),
+            shouldParentWindowBeShown: true
+          }
+
+          if (hasNotDbBeenRestored) {
+            await showErrorModalDialog(win, opts)
+
+            return
+          }
+
+          await showMessageModalDialog(win, opts)
+        })
 
         // To enforce migration launch if restores prev db schema version
         if (data?.isNotVerSupported) {
@@ -95,21 +100,22 @@ module.exports = async (ipc) => {
         const message = haveNotAllDbDataBeenRemoved
           ? i18next.t('removeDB.messageModalDialog.dbDataHasNotBeenRemovedMessage')
           : i18next.t('removeDB.messageModalDialog.dbDataHasBeenRemovedMessage')
-        const type = haveNotAllDbDataBeenRemoved
-          ? 'error'
-          : 'info'
 
-        await resolveModalDialogInSequence(() => showMessageModalDialog(win, {
-          type,
-          title: i18next.t('removeDB.messageModalDialog.dbRemovingTitle'),
-          message,
-          buttons: [
-            i18next.t('common.confirmButtonText')
-          ],
-          defaultId: 0,
-          cancelId: 0,
-          shouldParentWindowBeShown: true
-        }))
+        await resolveModalDialogInSequence(async () => {
+          const opts = {
+            title: i18next.t('removeDB.messageModalDialog.dbRemovingTitle'),
+            message,
+            shouldParentWindowBeShown: true
+          }
+
+          if (haveNotAllDbDataBeenRemoved) {
+            await showErrorModalDialog(win, opts)
+
+            return
+          }
+
+          await showMessageModalDialog(win, opts)
+        })
 
         return
       }
@@ -121,21 +127,22 @@ module.exports = async (ipc) => {
         const message = isBackupError
           ? i18next.t('backupDB.dbBackupHasFailedMessage')
           : i18next.t('backupDB.dbBackupHasCompletedMessage')
-        const type = isBackupError
-          ? 'error'
-          : 'info'
 
-        await resolveModalDialogInSequence(() => showMessageModalDialog(win, {
-          type,
-          title: i18next.t('backupDB.backupDBTitle'),
-          message,
-          buttons: [
-            i18next.t('common.confirmButtonText')
-          ],
-          defaultId: 0,
-          cancelId: 0,
-          shouldParentWindowBeShown: true
-        }))
+        await resolveModalDialogInSequence(async () => {
+          const opts = {
+            title: i18next.t('backupDB.backupDBTitle'),
+            message,
+            shouldParentWindowBeShown: true
+          }
+
+          if (isBackupError) {
+            await showErrorModalDialog(win, opts)
+
+            return
+          }
+
+          await showMessageModalDialog(win, opts)
+        })
 
         if (isBackupError) {
           return
@@ -172,31 +179,31 @@ module.exports = async (ipc) => {
         state === PROCESS_MESSAGES.READY_MIGRATIONS
       ) {
         const isMigrationsError = state === PROCESS_MESSAGES.ERROR_MIGRATIONS
-        const type = isMigrationsError
-          ? 'error'
-          : 'info'
         const message = isMigrationsError
           ? i18next.t('migrationDB.messageModalDialog.dbMigrationHasFailedMessage')
           : i18next.t('migrationDB.messageModalDialog.dbMigrationHasCompletedMessage')
-        const buttons = isMigrationsError
-          ? [i18next.t('common.cancelButtonText')]
-          : [i18next.t('common.confirmButtonText')]
 
-        await resolveModalDialogInSequence(() => showMessageModalDialog(win, {
-          type,
-          message,
-          buttons,
-          defaultId: 0,
-          cancelId: 0,
-          shouldParentWindowBeShown: true
-        }))
+        await resolveModalDialogInSequence(async () => {
+          const opts = {
+            message,
+            shouldParentWindowBeShown: true
+          }
+
+          if (isMigrationsError) {
+            await showErrorModalDialog(win, opts)
+
+            return
+          }
+
+          await showMessageModalDialog(win, opts)
+        })
 
         return
       }
       if (state === PROCESS_MESSAGES.REQUEST_MIGRATION_HAS_FAILED_WHAT_SHOULD_BE_DONE) {
         const {
           btnId
-        } = await resolveModalDialogInSequence(() => showMessageModalDialog(win, {
+        } = await resolveModalDialogInSequence(() => createNativeMessageDialog(win, {
           type: 'question',
           title: i18next
             .t('migrationDB.actionRequestModalDialog.title'),
@@ -233,7 +240,7 @@ module.exports = async (ipc) => {
 
         const {
           btnId
-        } = await resolveModalDialogInSequence(() => showMessageModalDialog(win, {
+        } = await resolveModalDialogInSequence(() => createNativeMessageDialog(win, {
           type: 'question',
           title,
           message: i18next.t('removeDB.messageModalDialog.removeDBMessage'),
